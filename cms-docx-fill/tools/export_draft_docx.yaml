@@ -1,0 +1,65 @@
+identity:
+  name: export_draft_docx
+  author: mrluv
+  label:
+    en_US: Export Draft DOCX
+    zh_Hans: 合同初稿导出(模板直填)
+description:
+  human:
+    en_US: Fill the contract draft into the uploaded Word template keeping 100% of its formatting (font, indent, underline, spacing); falls back to OpenXML rebuild if lines cannot be matched.
+    zh_Hans: 将合同初稿逐行直填进上传的 Word 模板,完整保留模板的字体、缩进、下划线、间距等全部格式;行未命中时回退为 OpenXML 重建,内容正确优先。
+  llm: Fill the contract draft into the uploaded Word template keeping all of its formatting; the output docx looks exactly like the template with values substituted.
+parameters:
+  - name: template_file
+    type: file
+    required: false
+    label:
+      en_US: Template DOCX
+      zh_Hans: 模板 docx
+    human_description:
+      en_US: The Word template to fill in.
+      zh_Hans: 用于直填的 Word 模板文件。
+    form: llm
+  - name: skeleton_text
+    type: string
+    required: false
+    label:
+      en_US: Skeleton Text
+      zh_Hans: 模板骨架文本
+    human_description:
+      en_US: Text extracted from the template (line-aligned).
+      zh_Hans: 从模板提取的骨架文本(与模板行对齐)。
+    form: llm
+  - name: draft_text
+    type: string
+    required: true
+    label:
+      en_US: Draft Text
+      zh_Hans: 初稿文本
+    human_description:
+      en_US: The final draft text (line-aligned to the skeleton).
+      zh_Hans: 最终初稿文本(与骨架逐行对齐)。
+    form: llm
+  - name: md_text
+    type: string
+    required: false
+    label:
+      en_US: Fallback OpenXML Markdown
+      zh_Hans: 回退用 OpenXML Markdown
+    human_description:
+      en_US: docx_md with {=openxml} blocks, used when direct fill cannot match lines.
+      zh_Hans: 含 {=openxml} 块的 docx_md,直填未命中时用它重建文档。
+    form: llm
+  - name: output_filename
+    type: string
+    required: false
+    label:
+      en_US: Output Filename
+      zh_Hans: 输出文件名
+    human_description:
+      en_US: Output docx filename.
+      zh_Hans: 输出的 docx 文件名。
+    form: llm
+extra:
+  python:
+    source: tools/export_draft_docx.py

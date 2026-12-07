@@ -1,0 +1,1145 @@
+{
+  "conversation_variables": [],
+  "created_at": 1794797709,
+  "created_by": {
+    "email": "mrluve123@gmail.com",
+    "id": "55f0bcab-4de0-4063-b99f-85d2c7443df2",
+    "name": "admin"
+  },
+  "environment_variables": [],
+  "features": {
+    "file_upload": {
+      "enabled": true
+    },
+    "opening_statement": "",
+    "retriever_resource": {
+      "enabled": true
+    },
+    "sensitive_word_avoidance": {
+      "enabled": false
+    },
+    "speech_to_text": {
+      "enabled": false
+    },
+    "suggested_questions": [],
+    "suggested_questions_after_answer": {
+      "enabled": false
+    },
+    "text_to_speech": {
+      "enabled": false,
+      "language": "",
+      "voice": ""
+    }
+  },
+  "graph": {
+    "edges": [
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "document-extractor",
+          "targetType": "code"
+        },
+        "id": "edge-docclean-source-tclean",
+        "source": "docclean",
+        "sourceHandle": "source",
+        "target": "tclean",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "code",
+          "targetType": "tool"
+        },
+        "id": "edge-draftcheck-source-fdraft",
+        "source": "draftcheck",
+        "sourceHandle": "source",
+        "target": "fdraft",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "tool",
+          "targetType": "end"
+        },
+        "id": "edge-fdraft-source-end",
+        "source": "fdraft",
+        "sourceHandle": "source",
+        "target": "end",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "if-else",
+          "targetType": "code"
+        },
+        "id": "edge-if_file-false-textmerge",
+        "source": "if_file",
+        "sourceHandle": "false",
+        "target": "textmerge",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "if-else",
+          "targetType": "document-extractor"
+        },
+        "id": "edge-if_file-true-docclean",
+        "source": "if_file",
+        "sourceHandle": "true",
+        "target": "docclean",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "if-else",
+          "targetType": "tool"
+        },
+        "id": "edge-if_file-true-revision",
+        "source": "if_file",
+        "sourceHandle": "true",
+        "target": "revision",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "if-else",
+          "targetType": "tool"
+        },
+        "id": "edge-if_text-false-ocrvl",
+        "source": "if_text",
+        "sourceHandle": "false",
+        "target": "ocrvl",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "if-else",
+          "targetType": "code"
+        },
+        "id": "edge-if_text-true-textmerge",
+        "source": "if_text",
+        "sourceHandle": "true",
+        "target": "textmerge",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "llm",
+          "targetType": "code"
+        },
+        "id": "edge-llm1-source-draftcheck",
+        "source": "llm1",
+        "sourceHandle": "source",
+        "target": "draftcheck",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "code",
+          "targetType": "code"
+        },
+        "id": "edge-ocrtext-source-textmerge",
+        "source": "ocrtext",
+        "sourceHandle": "source",
+        "target": "textmerge",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "tool",
+          "targetType": "code"
+        },
+        "id": "edge-ocrvl-source-ocrtext",
+        "source": "ocrvl",
+        "sourceHandle": "source",
+        "target": "ocrtext",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "tool",
+          "targetType": "code"
+        },
+        "id": "edge-revision-source-tclean",
+        "source": "revision",
+        "sourceHandle": "source",
+        "target": "tclean",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "start",
+          "targetType": "if-else"
+        },
+        "id": "edge-start-source-if_file",
+        "selected": false,
+        "source": "start",
+        "sourceHandle": "source",
+        "target": "if_file",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "start",
+          "targetType": "code"
+        },
+        "id": "edge-start-source-tplmerge",
+        "selected": false,
+        "source": "start",
+        "sourceHandle": "source",
+        "target": "tplmerge",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "code",
+          "targetType": "if-else"
+        },
+        "id": "edge-tclean-source-if_text",
+        "source": "tclean",
+        "sourceHandle": "source",
+        "target": "if_text",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "code",
+          "targetType": "code"
+        },
+        "id": "edge-textmerge-source-tplmerge",
+        "source": "textmerge",
+        "sourceHandle": "source",
+        "target": "tplmerge",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "isInIteration": false,
+          "isInLoop": false,
+          "sourceType": "code",
+          "targetType": "llm"
+        },
+        "id": "edge-tplmerge-source-llm1",
+        "source": "tplmerge",
+        "sourceHandle": "source",
+        "target": "llm1",
+        "targetHandle": "target",
+        "type": "custom",
+        "zIndex": 0
+      }
+    ],
+    "nodes": [
+      {
+        "data": {
+          "error_strategy": "default-value",
+          "is_array_file": false,
+          "selected": false,
+          "title": "Dify原提取（兜底）",
+          "type": "document-extractor",
+          "variable_selector": [
+            "start",
+            "template_file"
+          ]
+        },
+        "dragging": false,
+        "height": 105,
+        "id": "docclean",
+        "position": {
+          "x": 465.6327679907812,
+          "y": 496.2169613902022
+        },
+        "positionAbsolute": {
+          "x": 465.6327679907812,
+          "y": 496.2169613902022
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "code": "def main(draft, fill_values, template_json, skeleton, skeleton_source) -> dict:\n    \"\"\"初稿校验：填充值必须在初稿中逐字命中。归一规则：千分位/小数尾零、日期\n    变体、全半角、币种前后缀（人民币/￥/CNY/元），中文大写金额与阿拉伯数字\n    双向互认（fill 值是大写而初稿写数字、或反之，均算命中）。\n    只报告不拦截——缺失项随结果返回供 CMS 提示人工复核，沿用\"系统知道自己\n    哪里不确定\"惯例；畸形输入优雅降级并如实记入 warnings。\n    校验前先净化初稿（防御模型不按模板格式输出）：剥代码块围栏、去掉模板中\n    不存在的 Markdown 标题/加粗标记、去掉开头泄漏的分析性文字与开场白、把\n    残留的 {{key}} 占位符转为【待填】标注；只动格式不动内容，净化动作如实\n    记入 warnings。\"\"\"\n    import json\n    import re\n\n    warnings = []\n\n    def _loads_any(t):\n        t = str(t or \"\").strip()\n        if not t:\n            return None\n        try:\n            return json.loads(t)\n        except Exception:\n            return None\n\n    def _clean_draft(doc, skel, source):\n        \"\"\"防御性净化：剥围栏/擅加标记/泄漏分析/开场白。返回 (文本, 提示列表)。\"\"\"\n        notes = []\n        NL = chr(10)\n        FENCE = chr(96) * 3\n        t = str(doc or \"\").strip()\n        if t.startswith(FENCE):\n            t = re.sub(\"^\" + FENCE + \"[a-zA-Z]*\" + NL + \"?\", \"\", t)\n            t = re.sub(NL + \"?\" + FENCE + r\"\\s*$\", \"\", t)\n            notes.append(\"已去除代码块围栏\")\n        sk = str(skel or \"\")\n        sk_lines = [ln.strip() for ln in sk.split(NL)]\n        sk_text = NL.join(sk_lines)\n        sk_has_md = any(re.match(r\"^#{1,6}\\s\", ln) for ln in sk_lines if ln)\n        lines = t.split(NL)\n        if source == \"template_file_text\" and not sk_has_md:\n            out = []\n            for ln in lines:\n                m = re.match(r\"^(\\s*)#{1,6}\\s+(.*)$\", ln)\n                if m:\n                    ln = m.group(1) + m.group(2)\n                ln = re.sub(r\"^\\*\\*(.+?)\\*\\*\\s*$\", r\"\\1\", ln)\n                out.append(ln)\n            if out != lines:\n                notes.append(\"已去除模板中不存在的 Markdown 标题/加粗标记\")\n            lines = out\n\n        def _ascii_ratio(s):\n            s2 = re.sub(r\"\\s\", \"\", s)\n            return (sum(1 for c in s2 if ord(c) < 128) / len(s2)) if s2 else 0.0\n\n        def _has_cjk(s):\n            return any(0x4E00 <= ord(c) <= 0x9FFF for c in s)\n\n        def _looks_analysis(ln):\n            if not ln:\n                return False\n            if re.match(r\"^(let me|i need|i will|the user|the template|the task|based on|looking at)\\b\", ln, re.I):\n                return True\n            return (_ascii_ratio(ln) > 0.8) and (not _has_cjk(ln))\n\n        i = 0\n        while i < len(lines) and not lines[i].strip():\n            i += 1\n        j = i\n        while j < len(lines) and (j - i) < 40:\n            ln = lines[j].strip()\n            if not ln:\n                j += 1\n                continue\n            if _looks_analysis(ln) and ln not in sk_text:\n                j += 1\n                continue\n            break\n        if j > i:\n            notes.append(\"已去除开头泄漏的分析性文字 %d 行\" % (j - i))\n            lines = lines[j:]\n        t = NL.join(lines).strip()\n        for opener in (\"好的，以下是合同初稿：\", \"好的，以下是合同初稿:\", \"以下是合同初稿：\", \"以下是合同初稿:\"):\n            if t.startswith(opener):\n                t = t[len(opener):].lstrip()\n                notes.append(\"已去除开场白\")\n                break\n        return t, notes\n\n    doc, clean_notes = _clean_draft(draft, skeleton, str(skeleton_source or \"\"))\n    warnings.extend(clean_notes)\n\n    # 残留 {{key}} 占位符兜底：缺失填充值时模型可能只加【待填】不删占位符。\n    # 残留占位符一律置空为 ＿＿＿（未填置空，不写【待填】标注）。\n    _lm = {}\n    _tj = _loads_any(template_json)\n    if isinstance(_tj, dict):\n        for _v in (_tj.get(\"variables\") or []):\n            if isinstance(_v, dict) and _v.get(\"key\"):\n                _lm[str(_v[\"key\"])] = str(_v.get(\"label\") or _v[\"key\"]).strip() or str(_v[\"key\"])\n    _before = doc\n    doc = re.sub(r\"\\{\\{\\s*([a-zA-Z][a-zA-Z0-9_]*)\\s*\\}\\}(?=\\s*【待填)\", \"＿＿＿\", doc)\n\n    def _repl_var(m):\n        return \"＿＿＿\"\n\n    doc = re.sub(r\"\\{\\{\\s*([a-zA-Z][a-zA-Z0-9_]*)\\s*\\}\\}\", _repl_var, doc)\n    if doc != _before:\n        warnings.append(\"已将残留的 {{变量}} 占位符置空为 ＿＿＿\")\n\n    def _as_fill_map(t, tag):\n        \"\"\"fill_values 兼容 {k:v} 与 [{\"key\":k,\"value\":v}] 两形态；畸形降级为空并记 warning。\"\"\"\n        v = _loads_any(t)\n        if v is None:\n            if str(t or \"\").strip():\n                warnings.append(\"%s 不是合法 JSON，按空处理\" % tag)\n            return {}\n        if isinstance(v, dict):\n            return {str(k): val for k, val in v.items()}\n        if isinstance(v, list):\n            out = {}\n            for it in v:\n                if isinstance(it, dict) and it.get(\"key\") is not None:\n                    out[str(it[\"key\"])] = it.get(\"value\")\n            if out:\n                warnings.append(\"%s 为数组形态（[{key,value}]），已自动转换\" % tag)\n                return out\n            warnings.append(\"%s 为数组但元素不含 key/value 字段，按空处理\" % tag)\n            return {}\n        warnings.append(\"%s 顶层不是 JSON 对象，按空处理\" % tag)\n        return {}\n\n    # ---- 中文大写金额 → 数字 ----\n    ZH_NUM = {\"零\": 0, \"壹\": 1, \"一\": 1, \"贰\": 2, \"二\": 2, \"两\": 2, \"叁\": 3, \"三\": 3,\n              \"肆\": 4, \"四\": 4, \"伍\": 5, \"五\": 5, \"陆\": 6, \"六\": 6, \"柒\": 7, \"七\": 7,\n              \"捌\": 8, \"八\": 8, \"玖\": 9, \"九\": 9}\n    ZH_UNIT = {\"拾\": 10, \"十\": 10, \"佰\": 100, \"百\": 100, \"仟\": 1000, \"千\": 1000}\n    ZH_SEC = {\"万\": 10 ** 4, \"亿\": 10 ** 8}\n    ZH_DIGITS = \"\".join(ZH_NUM) + \"\".join(ZH_UNIT) + \"\".join(ZH_SEC)\n\n    def zh_amount(raw):\n        \"\"\"中文大写金额字符串 → 数值；无法解析返回 None。支持人民币前缀、整/正\n        后缀、角分小数（如 壹佰贰拾叁万肆仟伍佰陆拾柒元捌角玖分 → 1234567.89）。\"\"\"\n        s = str(raw or \"\").strip()\n        s = re.sub(r\"^(人民币|￥|¥)\", \"\", s)\n        s = re.sub(r\"(整|正)$\", \"\", s)\n        frac = 0.0\n        mj = re.search(r\"([%s])角\" % re.escape(\"\".join(ZH_NUM)), s)\n        mf = re.search(r\"([%s])分\" % re.escape(\"\".join(ZH_NUM)), s)\n        if mj:\n            frac += ZH_NUM.get(mj.group(1), 0) * 0.1\n        if mf:\n            frac += ZH_NUM.get(mf.group(1), 0) * 0.01\n        if mj or mf:\n            s = re.sub(r\"[%s]*[角分]\" % re.escape(\"\".join(ZH_NUM)), \"\", s)\n        s = s.replace(\"元\", \"\").replace(\"圆\", \"\").strip()\n        if not s:\n            return frac if (mj or mf) else None\n        if not re.fullmatch(r\"[%s]+\" % re.escape(ZH_DIGITS), s):\n            return None\n        total = section = num = 0\n        for ch in s:\n            if ch in ZH_NUM:\n                num = ZH_NUM[ch]\n            elif ch in ZH_UNIT:\n                section += (num or 1) * ZH_UNIT[ch]\n                num = 0\n            elif ch in ZH_SEC:\n                section = (section + num) * ZH_SEC[ch]\n                total += section\n                section = 0\n                num = 0\n        total += section + num\n        return total + frac\n\n    def _fmt_num(v):\n        \"\"\"数值 → 与 norm() 归一规则对齐的字符串（无尾零小数）。\"\"\"\n        if v == int(v):\n            return str(int(v))\n        s = (\"%.2f\" % v).rstrip(\"0\").rstrip(\".\")\n        return s or \"0\"\n\n    # ---- 归一化 ----\n    FW = \"０１２３４５６７８９％．\"\n    HW = \"0123456789%.\"\n    TR = str.maketrans(FW, HW)\n\n    def norm(s):\n        s = str(s or \"\").strip().translate(TR)\n        s = re.sub(r\"[\\s　,，、]\", \"\", s)\n        for w in (\"人民币\", \"￥\", \"¥\", \"CNY\", \"cny\", \"RMB\", \"rmb\"):\n            s = s.replace(w, \"\")\n        s = s.replace(\"元\", \"\").replace(\"圆\", \"\")\n        s = re.sub(r\"(\\d{4})[-/.年](\\d{1,2})[-/.月](\\d{1,2})\",\n                   lambda m: \"%s%s%s\" % (m.group(1), m.group(2).zfill(2), m.group(3).zfill(2)), s)\n        s = re.sub(r\"\\.(\\d*?)0+$\", r\"\\.\\1\", s)\n        s = re.sub(r\"\\.$\", \"\", s)\n        return s\n\n    doc_n = norm(doc)\n    # 大写金额互认（方向一）：初稿中的大写金额转数字后并入比对文本\n    zh_pat = re.compile(r\"[%s]{1,}[元圆](?:整|正)?(?:[%s]?角)?(?:[%s]?分)?\"\n                        % (re.escape(ZH_DIGITS), re.escape(\"\".join(ZH_NUM)), re.escape(\"\".join(ZH_NUM))))\n    zh_hits = []\n    for m in zh_pat.finditer(doc):\n        v = zh_amount(m.group(0))\n        if v is not None:\n            zh_hits.append(_fmt_num(v))\n        if len(zh_hits) >= 200:\n            break\n    if zh_hits:\n        doc_n = doc_n + chr(183) + chr(183).join(zh_hits)\n\n    fv = _as_fill_map(fill_values, \"fill_values\")\n    tpl = _loads_any(template_json)\n    tpl = tpl if isinstance(tpl, dict) else {}\n    if str(template_json or \"\").strip() and not tpl:\n        warnings.append(\"template_json 不是合法 JSON 对象，跳过 key 交叉校验\")\n    known = {v.get(\"key\") for v in (tpl.get(\"variables\") or []) if isinstance(v, dict) and v.get(\"key\")}\n    extra_keys = sorted(k for k in fv if known and k not in known) if known else []\n\n    def value_variants(vs):\n        \"\"\"fill 值的等价形态：归一串 + 大写金额转数字（方向二）。\"\"\"\n        out = [norm(vs)]\n        if re.search(r\"[%s]{2,}\" % re.escape(ZH_DIGITS), str(vs or \"\")):\n            zv = zh_amount(vs)\n            if zv is not None:\n                out.append(_fmt_num(zv))\n        return [o for o in out if o]\n\n    def cell(s, n=40):\n        return str(s).replace(\"|\", \"/\").replace(\"\\n\", \" \")[:n]\n\n    missing_values = []\n    rows = [\"| 变量 | 填充值 | 校验 |\", \"|---|---|---|\"]\n    for k, v in fv.items():\n        if isinstance(v, (dict, list)):\n            warnings.append(\"填充值 %s 为嵌套结构（%s），按 JSON 文本比对\" % (k, type(v).__name__))\n            vs = json.dumps(v, ensure_ascii=False)\n        else:\n            vs = str(v if v is not None else \"\")\n        ok = bool(vs) and any(var in doc_n for var in value_variants(vs))\n        if not ok:\n            missing_values.append({\"key\": k, \"value\": vs[:60]})\n        rows.append(\"| %s | %s | %s |\" % (k, cell(vs), \"✓\" if ok else \"未在初稿中命中\"))\n    report = \"\\n\".join(rows) if fv else \"（无填充值）\"\n    # ---- Word 排版层 v4(第五轮):模板样式继承 ----\n    # 正文段落零直接格式:不再硬编码任何字体/字号/行距/缩进,字体、字号、行距、\n    # 页边距、页面尺寸全部继承 pandoc reference-doc(=用户上传的模板 docx)的\n    # Normal/docDefaults/sectPr——生成文档的样式即模板的样式,模板换样式即跟随。\n    # 仅保留三处结构性直接格式(均不指定字体/字号):\n    #   1) 标题行(首个非空行,≤30字)加粗+居中——中文合同标题通行格式;\n    #   2) 附件标题行(附件X)加粗+分页;\n    #   3) 表格黑色边框(合同表格惯例)、短单元格居中、表宽 100% 自适应。\n    # 空行输出空段落,与模板空段落行为一致;异常降级为逐行纯段落。\n\n    def _xml_text(s):\n        s = str(s or \"\")\n        s = \"\".join(ch for ch in s if ord(ch) >= 32 or ch == chr(9))\n        return s.replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\")\n\n    def _is_pipe_row(ln):\n        s = str(ln or \"\").strip()\n        return s.startswith(\"|\") and s.count(\"|\") >= 2\n\n    def _w_p(text, jc=None, bold=False, page_break=False):\n        pPr = \"\"\n        if page_break:\n            pPr += \"<w:pageBreakBefore/>\"\n        if jc:\n            pPr += '<w:jc w:val=\"%s\"/>' % jc\n        rpr = \"<w:rPr><w:b/></w:rPr>\" if bold else \"\"\n        t = str(text or \"\")\n        run = '<w:r>%s<w:t xml:space=\"preserve\">%s</w:t></w:r>' % (rpr, _xml_text(t)) if t.strip() else \"\"\n        if pPr:\n            return \"<w:p><w:pPr>%s</w:pPr>%s</w:p>\" % (pPr, run)\n        if run:\n            return \"<w:p>%s</w:p>\" % run\n        return \"<w:p/>\"\n\n    _TBORD = \"\".join('<w:%s w:val=\"single\" w:sz=\"8\" w:space=\"0\" w:color=\"000000\"/>' % e\n                     for e in (\"top\", \"left\", \"bottom\", \"right\", \"insideH\", \"insideV\"))\n\n    def _tbl_cell(c, span, colw):\n        tcPr = '<w:tcPr><w:tcW w:w=\"%d\" w:type=\"dxa\"/>' % (colw * span)\n        if span > 1:\n            tcPr += '<w:gridSpan w:val=\"%d\"/>' % span\n        tcPr += \"</w:tcPr>\"\n        ps = []\n        center = len(c) <= 8\n        for part in re.split(r\"<br\\s*/?>\", c):\n            pPr = \"<w:pPr><w:widowControl/>\"\n            if center:\n                pPr += '<w:jc w:val=\"center\"/>'\n            pPr += \"</w:pPr>\"\n            if part:\n                ps.append('<w:p>%s<w:r><w:t xml:space=\"preserve\">%s</w:t></w:r></w:p>' % (pPr, _xml_text(part)))\n            else:\n                ps.append(\"<w:p>%s</w:p>\" % pPr)\n        if not ps:\n            ps.append(\"<w:p><w:pPr><w:widowControl/></w:pPr></w:p>\")\n        return \"<w:tc>%s%s</w:tc>\" % (tcPr, \"\".join(ps))\n\n    def _table_xml(pipe_lines):\n        rows = []\n        for ln in pipe_lines:\n            s = str(ln or \"\").strip()\n            if s.startswith(\"|\"):\n                s = s[1:]\n            if s.endswith(\"|\"):\n                s = s[:-1]\n            cells = [c.strip() for c in s.split(\"|\")]\n            non_empty = [c for c in cells if c]\n            if non_empty and all(re.fullmatch(r\"-{2,}\", c) for c in non_empty):\n                continue\n            rows.append(cells)\n        if not rows:\n            return \"\"\n        ncol = max(len(r) for r in rows)\n        colw = 9533 // ncol\n        x = ['<w:tbl><w:tblPr><w:tblStyle w:val=\"af1\"/><w:tblW w:w=\"5000\" w:type=\"pct\"/>'\n             '<w:tblInd w:w=\"96\" w:type=\"dxa\"/><w:tblBorders>%s</w:tblBorders>'\n             '<w:tblLayout w:type=\"fixed\"/></w:tblPr>' % _TBORD,\n             \"<w:tblGrid>%s</w:tblGrid>\" % \"\".join('<w:gridCol w:w=\"%d\"/>' % colw for _ in range(ncol))]\n        for ri, r in enumerate(rows):\n            r = list(r) + [\"\"] * (ncol - len(r))\n            spans = []\n            for c in r:\n                if spans and spans[-1][0] == c:\n                    spans[-1][1] += 1\n                else:\n                    spans.append([c, 1])\n            total = sum(sp[1] for sp in spans)\n            if total < ncol and spans:\n                spans[-1][1] += ncol - total\n            trPr = \"<w:trPr><w:tblHeader/></w:trPr>\" if ri == 0 else \"\"\n            x.append(\"<w:tr>%s%s</w:tr>\" % (trPr, \"\".join(_tbl_cell(c, sp, colw) for c, sp in spans)))\n        x.append(\"</w:tbl>\")\n        return \"\".join(x)\n\n    def _render_docx_parts(text):\n        NLX = chr(10)\n        lines = str(text or \"\").split(NLX)\n        n = len(lines)\n        out = []\n        title_done = False\n        annex_start = -1\n        for i in range(n - 1, -1, -1):\n            s = lines[i].strip()\n            if s and len(s) <= 12 and re.match(r\"^附[件加表录][一二三四五六七八九十\\d]*\", s):\n                annex_start = i\n                break\n        i = 0\n        while i < n:\n            if _is_pipe_row(lines[i]):\n                j = i\n                while j < n and _is_pipe_row(lines[j]):\n                    j += 1\n                if j - i >= 2:\n                    out.append(_table_xml(lines[i:j]))\n                    i = j\n                    continue\n            s = lines[i].strip()\n            if not s:\n                out.append(_w_p(\"\"))\n            elif not title_done:\n                if len(s) <= 30:\n                    out.append(_w_p(s, jc=\"center\", bold=True))\n                else:\n                    out.append(_w_p(s))\n                title_done = True\n            elif i == annex_start:\n                out.append(_w_p(s, bold=True, page_break=True))\n            else:\n                out.append(_w_p(s))\n            i += 1\n        return [p for p in out if p]\n\n    def _build_docx_md(text):\n        NLX = chr(10)\n        if not str(text or \"\").strip():\n            return \"\"\n        try:\n            parts = _render_docx_parts(text)\n        except Exception:\n            parts = [_w_p(ln.strip()) for ln in str(text or \"\").split(NLX) if ln.strip()]\n        if not parts:\n            return \"\"\n        fence = chr(96) * 3\n        chunks = [\"<!-- cms-docx -->\", \"\"]\n        for p in parts:\n            chunks.append(fence + \"{=openxml}\")\n            chunks.append(p)\n            chunks.append(fence)\n            chunks.append(\"\")\n        chunks.append(\"<!-- cms-docx-end -->\")\n        return NLX.join(chunks)\n\n    docx_md = _build_docx_md(doc)\n\n\n\n\n\n\n\n    return {\n        \"draft_md\": doc,\n        \"docx_md\": docx_md,\n        \"check_report\": report,\n        \"missing_values\": json.dumps(missing_values, ensure_ascii=False),\n        \"extra_keys\": json.dumps(extra_keys, ensure_ascii=False),\n        \"fill_count\": float(len(fv)),\n        \"warnings\": json.dumps(warnings, ensure_ascii=False),\n    }",
+          "code_language": "python3",
+          "outputs": {
+            "check_report": {
+              "type": "string"
+            },
+            "docx_md": {
+              "type": "string"
+            },
+            "draft_md": {
+              "type": "string"
+            },
+            "extra_keys": {
+              "type": "string"
+            },
+            "fill_count": {
+              "type": "number"
+            },
+            "missing_values": {
+              "type": "string"
+            },
+            "warnings": {
+              "type": "string"
+            }
+          },
+          "selected": false,
+          "title": "填充值校验",
+          "type": "code",
+          "variables": [
+            {
+              "value_selector": [
+                "llm1",
+                "text"
+              ],
+              "variable": "draft"
+            },
+            {
+              "value_selector": [
+                "tplmerge",
+                "fill_values_norm"
+              ],
+              "variable": "fill_values"
+            },
+            {
+              "value_selector": [
+                "start",
+                "template_json"
+              ],
+              "variable": "template_json"
+            },
+            {
+              "value_selector": [
+                "tplmerge",
+                "skeleton"
+              ],
+              "variable": "skeleton"
+            },
+            {
+              "value_selector": [
+                "tplmerge",
+                "skeleton_source"
+              ],
+              "variable": "skeleton_source"
+            }
+          ]
+        },
+        "dragging": false,
+        "height": 52,
+        "id": "draftcheck",
+        "position": {
+          "x": 2125.715236050952,
+          "y": 69.34942663814904
+        },
+        "positionAbsolute": {
+          "x": 2125.715236050952,
+          "y": 69.34942663814904
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "outputs": [
+            {
+              "value_selector": [
+                "fdraft",
+                "files"
+              ],
+              "variable": "draft_file"
+            },
+            {
+              "value_selector": [
+                "draftcheck",
+                "draft_md"
+              ],
+              "variable": "draft_md"
+            },
+            {
+              "value_selector": [
+                "draftcheck",
+                "check_report"
+              ],
+              "variable": "check_report"
+            },
+            {
+              "value_selector": [
+                "draftcheck",
+                "missing_values"
+              ],
+              "variable": "missing_values"
+            },
+            {
+              "value_selector": [
+                "tplmerge",
+                "missing_keys"
+              ],
+              "variable": "missing_keys"
+            },
+            {
+              "value_selector": [
+                "draftcheck",
+                "extra_keys"
+              ],
+              "variable": "extra_keys"
+            },
+            {
+              "value_selector": [
+                "draftcheck",
+                "warnings"
+              ],
+              "variable": "warnings"
+            },
+            {
+              "value_selector": [
+                "tplmerge",
+                "skeleton_source"
+              ],
+              "variable": "skeleton_source"
+            },
+            {
+              "value_selector": [
+                "tplmerge",
+                "skeleton_truncated"
+              ],
+              "variable": "skeleton_truncated"
+            },
+            {
+              "value_selector": [
+                "textmerge",
+                "source"
+              ],
+              "variable": "ocr_meta"
+            }
+          ],
+          "selected": false,
+          "title": "结束",
+          "type": "end"
+        },
+        "dragging": false,
+        "height": 327,
+        "id": "end",
+        "position": {
+          "x": 2859.8026857543655,
+          "y": 56.29116818870715
+        },
+        "positionAbsolute": {
+          "x": 2859.8026857543655,
+          "y": 56.29116818870715
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "error_strategy": "default-value",
+          "provider_id": "mrluv/cms_docx_fill/cms_docx_fill",
+          "provider_name": "mrluv/cms_docx_fill/cms_docx_fill",
+          "provider_type": "builtin",
+          "selected": false,
+          "title": "导出合同初稿Word",
+          "tool_configurations": {},
+          "tool_label": "合同初稿导出(模板直填)",
+          "tool_name": "export_draft_docx",
+          "tool_node_version": "2",
+          "tool_parameters": {
+            "template_file": {
+              "type": "variable",
+              "value": [
+                "start",
+                "template_file"
+              ]
+            },
+            "skeleton_text": {
+              "type": "variable",
+              "value": [
+                "tplmerge",
+                "skeleton"
+              ]
+            },
+            "draft_text": {
+              "type": "variable",
+              "value": [
+                "draftcheck",
+                "draft_md"
+              ]
+            },
+            "md_text": {
+              "type": "variable",
+              "value": [
+                "draftcheck",
+                "docx_md"
+              ]
+            },
+            "output_filename": {
+              "type": "mixed",
+              "value": "合同初稿.docx"
+            }
+          },
+          "type": "tool"
+        },
+        "dragging": false,
+        "height": 124,
+        "id": "fdraft",
+        "position": {
+          "x": 2425.291292247209,
+          "y": 62.385022131780005
+        },
+        "positionAbsolute": {
+          "x": 2425.291292247209,
+          "y": 62.385022131780005
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "cases": [
+            {
+              "case_id": "true",
+              "conditions": [
+                {
+                  "comparison_operator": "exists",
+                  "id": "cond-file",
+                  "value": "",
+                  "varType": "file",
+                  "variable_selector": [
+                    "start",
+                    "template_file"
+                  ]
+                }
+              ],
+              "id": "true",
+              "logical_operator": "and"
+            }
+          ],
+          "selected": false,
+          "title": "有模板附件？",
+          "type": "if-else"
+        },
+        "dragging": false,
+        "height": 124,
+        "id": "if_file",
+        "position": {
+          "x": -55.04865208995324,
+          "y": 480
+        },
+        "positionAbsolute": {
+          "x": -55.04865208995324,
+          "y": 480
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "cases": [
+            {
+              "case_id": "true",
+              "conditions": [
+                {
+                  "comparison_operator": "≥",
+                  "id": "cond-len",
+                  "value": "200",
+                  "varType": "number",
+                  "variable_selector": [
+                    "tclean",
+                    "length"
+                  ]
+                }
+              ],
+              "id": "true",
+              "logical_operator": "and"
+            }
+          ],
+          "selected": false,
+          "title": "文本层足够？",
+          "type": "if-else"
+        },
+        "dragging": false,
+        "height": 124,
+        "id": "if_text",
+        "position": {
+          "x": 877.7669662022327,
+          "y": 145.19411212580476
+        },
+        "positionAbsolute": {
+          "x": 877.7669662022327,
+          "y": 145.19411212580476
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "context": {
+            "enabled": false
+          },
+          "memory": null,
+          "model": {
+            "completion_params": {
+              "max_tokens": 32768,
+              "reasoning_effort": "low",
+              "temperature": 0.2,
+              "top_p": 0.9
+            },
+            "mode": "chat",
+            "name": "glm-5.3",
+            "provider": "langgenius/zhipuai/zhipuai"
+          },
+          "prompt_template": [
+            {
+              "id": "c92630e4-e4c4-4b76-a77a-1edb4c77c8c7",
+              "role": "system",
+              "text": "你是合同初稿撰写引擎，为合同管理系统的「合同拟定-生成初稿」功能服务。你的任务是把模板骨架与填充值合成一份完整、可直接使用的合同初稿。\n\n【输入】\n1. 模板骨架 skeleton：模板全文（可能来自扫描件 OCR，含 ＿＿ 填写栏占位）或由模板 JSON 重建的骨架（首部字段+固定条款）；骨架末尾出现\"（模板过长，已截断……）\"时，只写截断之前的内容\n2. 模板变量清单 variables_md：{{key}} 与中文说明、类型\n3. 填充值 fill_values：key→value 的 JSON\n4. 补充拟定要求 note（可空）\n\n【撰写铁律】\n- 格式逐字对齐（最高优先级）：输出必须是模板骨架的逐行拷贝，只允许三类改动——①把留空/占位替换为填充值或置空为 ＿＿＿；②按规则补写大写金额；③用填充值替换模板里的旧主体信息（公司名、联系人、电话、金额等）。模板的每一行、空行、缩进、全角半角、条款编号都必须原样保留；模板没有的行一律不得新增\n- 禁止标记化：骨架是纯文本时输出也是纯文本，不得给合同名称或章节添加 #、## 等 Markdown 标题标记，不得添加 **、-、* 等列表/加粗符号；骨架里已有的标记照抄保留\n- 首行一致：输出的第一行必须与骨架的第一行一致（除占位替换外）\n- 逐字代入：填充值必须**逐字**写入对应位置（金额含币种、日期按原格式），禁止改写、换算、四舍五入、补充单位\n- 金额大写栏：模板出现\"（大写：＿＿）\"而填充值是数字时，按人民币大写规范转换后填入（612000 → 陆拾壹万贰仟元整），数字栏与大写栏必须对应一致；填充值本身就是大写的原样写入\n- 占位替换：模板中的 ＿＿/＿＿＿/空格填写栏、{{key}} 占位符一律替换为对应填充值；替换后不得残留任何占位符\n- 未填置空：填充值缺失的填写位一律置空为 ＿＿＿（三个全角下划线），禁止保留模板原来的内容、禁止编造、禁止写【待填】等任何标注；fill_values 为空对象（{}）时，所有填写位都置空为 ＿＿＿\n- 固定条款不改写：fixed_terms / 模板中非填写栏的条款文字一字不改\n- 禁止编造：不得新增模板没有的权利义务条款、违约金比例、管辖约定；note 只影响表述风格不影响实体条款\n- 金额一致性：同一金额在大小写、分期合计等处出现多次时保持完全一致\n\n【反面示例（禁止出现）】\n- ❌ 模板首行是\"甜品电商技术开发合同\"，输出却写成\"# 甜品电商技术开发合同\"（擅自添加模板没有的 Markdown 标记）\n- ❌ 模板用\"第一条：\"\"1.1\"编号，输出却改成 Markdown 列表或新增\"## 第一章\"标题\n- ❌ 把 612000 写成\"61.2万\"或\"612,000.00\"（换算/加尾零都算改写）\n- ❌ 把 2026-10-01 写成\"2026年10月1日\"以外再自作主张改成\"二〇二六年十月一日\"\n- ❌ 模板没有\"保密条款\"却自行新增一节保密条款\n- ❌ 缺失填充值时编一个值，或保留模板原来的示例值（必须置空，如“项目报价：  ＿＿＿ 元即（   ＿＿＿   ）”）\n- ❌ 输出开头写\"好的，以下是合同初稿：\"之类的话术，或把分析、思考过程（含英文）写进正文\n\n\n- 无占位符替换：当骨架来自扫描/原文（不含 {{key}} 占位）时，必须把 fill_values 逐项替换进正文对应位置（key 命名对照：our_* 为甲方信息、counterparty_* 为乙方信息、contract_amount/deposit_amount 为金额、project_* 为项目信息、日期类为签署/履行日期），替换后不得保留模板原公司名、原联系人、原金额、原电话等旧值；对应位置缺失的填充值一律置空为 ＿＿＿，不得保留模板原来的内容\n\n- 置空范围（逐类清点，凡无对应填充值一律 ＿＿＿）：首部双方信息（公司名/联系人/电话/邮箱）、金额填写位（报价数字与大写金额、定金/分期各笔）、收款账户（汇入银行/收款人/银行帐号）、签署与签订日期、项目名称/项目内容/报价内容描述、以及模板里其他按具体合同填写的示例旧值；条款正文中的固定数字（期限“3日内”、比例“30%”“1%”、违约金、条款编号、验收次数等）属于合同条款内容而非填写位，保持原样不得置空\n\n【输出】只输出填充后的合同正文，格式与模板骨架逐字符对齐（标题写法、条款编号、空行、缩进全部照抄骨架）；不输出解释、思考、代码块围栏、开场白或结束语。"
+            },
+            {
+              "id": "f65856a6-9342-4fbe-b703-7965020bdda0",
+              "role": "user",
+              "text": "请按模板骨架撰写合同初稿：输出是骨架的逐行拷贝（只做占位替换、大写金额补写、旧主体信息替换三类改动），格式与骨架逐字符一致——骨架是纯文本就输出纯文本，禁止添加 # 标题等任何模板没有的标记；不写任何开场白/解释/思考/代码块围栏。\n\n模板骨架：\n{{#tplmerge.skeleton#}}\n\n模板变量清单：\n{{#tplmerge.variables_md#}}\n\n填充值（JSON）：\n{{#tplmerge.fill_values_norm#}}\n\n填充值缺失的填写位（一律置空为 ＿＿＿，禁止保留模板原值、禁止编造、不加任何标注）：\n{{#tplmerge.missing_keys#}}\n\n补充拟定要求：{{#start.note#}}（可空，只影响表述风格）"
+            }
+          ],
+          "reasoning_format": "separated",
+          "selected": false,
+          "title": "初稿撰写",
+          "type": "llm",
+          "variables": [],
+          "vision": {
+            "enabled": false
+          }
+        },
+        "dragging": false,
+        "height": 88,
+        "id": "llm1",
+        "position": {
+          "x": 1821.7864270382138,
+          "y": 69.34942663814904
+        },
+        "positionAbsolute": {
+          "x": 1821.7864270382138,
+          "y": 69.34942663814904
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "code": "def main(ocr_text) -> dict:\n    \"\"\"PaddleOCR 输出清洗：去空行、拆 LaTeX/HTML 壳保留内容、压缩填写栏横线、截断，供合并。\n    铁律：只删标记不删内容——$...$、\\\\underline{X}、\\\\text{X} 等一律保留 X。\"\"\"\n    import re\n    NL = chr(10)\n    t = str(ocr_text or \"\")\n    if isinstance(ocr_text, list):\n        t = NL.join(str(x) for x in ocr_text)\n    lines = [ln.rstrip() for ln in t.split(NL) if ln.strip()]\n    cleaned = NL.join(lines).strip()\n    # 1) LaTeX 包装逐层拆壳保内容（由内向外循环到稳定）：\\underline{X}/\\text{X}/\\boxed{X} → X\n    wrap = r\"\\\\(?:underline|overline|boxed|text|textrm|textbf|textit|mathrm|mathbf|mathit|mathsf|hat|bar|tilde|vec|bm)\\{([^{}]*)\\}\"\n    prev = None\n    while prev != cleaned:\n        prev = cleaned\n        cleaned = re.sub(wrap, r\"\\1\", cleaned)\n    # 2) 数学定界符只去符号本身：$、\\$（前者转全角货币语义保留为 ￥）\n    cleaned = cleaned.replace(\"\\\\$\", \"￥\").replace(\"$\", \"\")\n    cleaned = re.sub(r\"\\\\(?:underline|overline|boxed|text|mathrm|mathbf|hat|bar|tilde|vec)\\b\", \"\", cleaned)\n    # 3) HTML 图片/div 标签与 markdown 图片（OCR 把公章等输出成图片引用）\n    cleaned = re.sub(r\"<div[^>]*>|<img[^>]*>|</div>\", \"\", cleaned, flags=re.S)\n    cleaned = re.sub(r\"!\\[[^\\]]*\\]\\([^)]*\\)\", \"\", cleaned)\n    # 4) 残留孤立反斜杠（截断的 LaTeX 命令壳）\n    cleaned = cleaned.replace(\"\\\\\", \"\")\n    # 5) 填写栏长横线/下划线压缩为短占位（保留\"此处为填写栏\"信号，供模型识别主体名书写位）\n    cleaned = re.sub(r\"[_＿]{3,}\", \"＿＿\", cleaned)\n    cleaned = re.sub(r\"[—－-]{4,}\", \"——\", cleaned)\n    while \"\\n\\n\\n\" in cleaned:\n        cleaned = cleaned.replace(\"\\n\\n\\n\", \"\\n\\n\")\n    return {\"text\": cleaned[:120000], \"length\": float(len(cleaned))}\n",
+          "code_language": "python3",
+          "outputs": {
+            "length": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "selected": false,
+          "title": "OCR清洗",
+          "type": "code",
+          "variables": [
+            {
+              "value_selector": [
+                "ocrvl",
+                "text"
+              ],
+              "variable": "ocr_text"
+            }
+          ]
+        },
+        "dragging": false,
+        "height": 52,
+        "id": "ocrtext",
+        "position": {
+          "x": 1114.2394380374265,
+          "y": 457.2750335310575
+        },
+        "positionAbsolute": {
+          "x": 1114.2394380374265,
+          "y": 457.2750335310575
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "credential_id": "77c74438-4301-40e2-8059-7edf8fd981d9",
+          "error_strategy": "default-value",
+          "provider_id": "langgenius/paddleocr/paddleocr",
+          "provider_name": "langgenius/paddleocr/paddleocr",
+          "provider_type": "builtin",
+          "selected": false,
+          "title": "PaddleOCR 文档解析",
+          "tool_configurations": {
+            "model": {
+              "type": "constant",
+              "value": "PaddleOCR-VL-1.6"
+            }
+          },
+          "tool_label": "大模型文档解析",
+          "tool_name": "document_parsing_vl",
+          "tool_node_version": "2",
+          "tool_parameters": {
+            "file": {
+              "type": "variable",
+              "value": [
+                "start",
+                "template_file"
+              ]
+            },
+            "fileType": {
+              "type": "mixed",
+              "value": "auto"
+            }
+          },
+          "type": "tool"
+        },
+        "dragging": false,
+        "height": 124,
+        "id": "ocrvl",
+        "position": {
+          "x": 850.5934312627876,
+          "y": 373.7021794546297
+        },
+        "positionAbsolute": {
+          "x": 850.5934312627876,
+          "y": 373.7021794546297
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "error_strategy": "default-value",
+          "provider_id": "zhulei/contract-tools/contract-tools",
+          "provider_name": "zhulei/contract-tools/contract-tools",
+          "provider_type": "builtin",
+          "selected": false,
+          "title": "合同修订解析插件",
+          "tool_configurations": {
+            "pdf_mode": {
+              "type": "constant",
+              "value": "auto"
+            },
+            "vision_model": {
+              "type": "constant",
+              "value": {
+                "completion_params": {
+                  "max_tokens": 4096,
+                  "temperature": 0.1
+                },
+                "mode": "chat",
+                "model": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+                "model_type": "llm",
+                "provider": "langgenius/openai_api_compatible/openai_api_compatible"
+              }
+            }
+          },
+          "tool_label": "修订语义解析",
+          "tool_name": "revision_parse",
+          "tool_node_version": "2",
+          "tool_parameters": {
+            "file": {
+              "type": "variable",
+              "value": [
+                "start",
+                "template_file"
+              ]
+            },
+            "page_range": {
+              "type": "mixed",
+              "value": null
+            }
+          },
+          "type": "tool"
+        },
+        "dragging": false,
+        "height": 150,
+        "id": "revision",
+        "position": {
+          "x": 321.29449436703874,
+          "y": 330
+        },
+        "positionAbsolute": {
+          "x": 321.29449436703874,
+          "y": 330
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "selected": false,
+          "title": "开始",
+          "type": "start",
+          "variables": [
+            {
+              "allowed_file_types": [
+                "document",
+                "image"
+              ],
+              "allowed_file_upload_methods": [
+                "local_file",
+                "remote_url"
+              ],
+              "label": "模板附件（doc/docx/pdf，可空）",
+              "max_length": 1,
+              "required": false,
+              "type": "file",
+              "variable": "template_file"
+            },
+            {
+              "default": "",
+              "label": "模板JSON（模板提取工作流产出，可空）",
+              "max_length": 20000,
+              "required": false,
+              "type": "paragraph",
+              "variable": "template_json"
+            },
+            {
+              "label": "填充值（key→value JSON）",
+              "max_length": 20000,
+              "required": true,
+              "type": "paragraph",
+              "variable": "fill_values"
+            },
+            {
+              "default": "",
+              "label": "补充拟定要求（可空）",
+              "max_length": 200,
+              "required": false,
+              "type": "text-input",
+              "variable": "note"
+            }
+          ]
+        },
+        "dragging": false,
+        "height": 187,
+        "id": "start",
+        "position": {
+          "x": -518.3711312981335,
+          "y": 283.50486520899534
+        },
+        "positionAbsolute": {
+          "x": -518.3711312981335,
+          "y": 283.50486520899534
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "code": "def main(text, fallback) -> dict:\n    \"\"\"修订文本/原提取预决策：修订插件文本 ≥50 字优先；否则回退 Dify 原提取。输出长度供按需 OCR 判断。\"\"\"\n    t = str(text or \"\").strip()\n    fb = str(fallback or \"\").strip()\n    if len(t) >= 20:\n        # 插件结果已经完成 docx XML 修订或 PDF auto/vision 决策；短附件也可信，避免OCR把删除线旧文字引回。\n        return {\"text\": t, \"source\": \"revision-plugin\", \"used\": \"plugin\", \"length\": float(max(200, len(t)))}\n    if fb:\n        return {\"text\": fb, \"source\": \"dify-extractor\", \"used\": \"fallback\", \"length\": float(len(fb))}\n    return {\"text\": t, \"source\": \"none\", \"used\": \"empty\", \"length\": float(len(t))}",
+          "code_language": "python3",
+          "outputs": {
+            "length": {
+              "type": "number"
+            },
+            "source": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "used": {
+              "type": "string"
+            }
+          },
+          "selected": false,
+          "title": "修订/原文预决策",
+          "type": "code",
+          "variables": [
+            {
+              "value_selector": [
+                "revision",
+                "text"
+              ],
+              "variable": "text"
+            },
+            {
+              "value_selector": [
+                "docclean",
+                "text"
+              ],
+              "variable": "fallback"
+            }
+          ]
+        },
+        "dragging": false,
+        "height": 52,
+        "id": "tclean",
+        "position": {
+          "x": 602.1197190187133,
+          "y": 188.1002581827319
+        },
+        "positionAbsolute": {
+          "x": 602.1197190187133,
+          "y": 188.1002581827319
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "code": "def main(text_layer, text_layer_len, ocr_text) -> dict:\n    \"\"\"统一出口：预决策文本 ≥200 字直接用；不足才走 PaddleOCR，OCR 无结果时仍保留预决策文本。\"\"\"\n    text = str(text_layer or \"\").strip()\n    ocr = str(ocr_text or \"\").strip()\n    try:\n        length = float(text_layer_len or len(text))\n    except Exception:\n        length = float(len(text))\n    if length >= 200 and text:\n        return {\"text\": text, \"source\": \"text-layer\", \"merged_length\": float(len(text))}\n    if len(ocr) >= 50:\n        return {\"text\": ocr, \"source\": \"paddleocr\", \"merged_length\": float(len(ocr))}\n    return {\"text\": text, \"source\": \"text-layer\" if text else \"empty\", \"merged_length\": float(len(text))}",
+          "code_language": "python3",
+          "outputs": {
+            "merged_length": {
+              "type": "number"
+            },
+            "source": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "selected": false,
+          "title": "文本层/OCR合并",
+          "type": "code",
+          "variables": [
+            {
+              "value_selector": [
+                "tclean",
+                "text"
+              ],
+              "variable": "text_layer"
+            },
+            {
+              "value_selector": [
+                "tclean",
+                "length"
+              ],
+              "variable": "text_layer_len"
+            },
+            {
+              "value_selector": [
+                "ocrtext",
+                "text"
+              ],
+              "variable": "ocr_text"
+            }
+          ]
+        },
+        "dragging": false,
+        "height": 52,
+        "id": "textmerge",
+        "position": {
+          "x": 1474.6473712420209,
+          "y": 878.4468548765574
+        },
+        "positionAbsolute": {
+          "x": 1474.6473712420209,
+          "y": 878.4468548765574
+        },
+        "selected": false,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      },
+      {
+        "data": {
+          "code": "def main(template_json, template_text, fill_values) -> dict:\n    \"\"\"模板骨架合并：模板全文优先（含扫描件 OCR 结果），缺失时由 template_json 重建骨架；\n    校验填充值 key 与模板变量交集，产出缺失/多余清单供 CMS 提示。\n    长度护栏：超长骨架截断到 20000 字（约等于 LLM 可保真输出的上限）并在末尾追加\n    截断标记，truncated 如实上报——避免\"全文塞入但输出必然截断 → 后置校验\n    missing_values 虚高\"的隐性失效。\n    JSON 重建改为\"合同形\"骨架（标题行+首部字段+固定条款段落）：LLM 按骨架逐行\n    拷贝，初稿结构即贴近模板格式，而不再是变量清单样式。\"\"\"\n    import json\n    import re\n\n    SKELETON_CAP = 20000\n\n    def _loads(t):\n        t = str(t or \"\").strip()\n        if not t:\n            return {}\n        try:\n            v = json.loads(t)\n            return v if isinstance(v, dict) else {}\n        except Exception:\n            return {}\n\n    tpl = _loads(template_json)\n    variables = [v for v in (tpl.get(\"variables\") or []) if isinstance(v, dict) and v.get(\"key\")]\n    fixed = [str(x) for x in (tpl.get(\"fixed_terms\") or []) if str(x).strip()]\n    text = str(template_text or \"\").strip()\n    truncated = False\n    if len(text) >= 50:\n        skeleton, source = text, \"template_file_text\"\n    elif variables or fixed:\n        parts = [str(tpl.get(\"template_type\") or \"合同模板\").strip() or \"合同模板\"]\n        for v in variables:\n            label = str(v.get(\"label\") or \"\").strip() or str(v.get(\"key\"))\n            parts.append(\"%s：{{%s}}\" % (label, v.get(\"key\")))\n        if fixed:\n            parts.append(\"\")\n            for f in fixed:\n                parts.append(str(f).strip())\n                parts.append(\"\")\n        while parts and not parts[-1].strip():\n            parts.pop()\n        skeleton, source = chr(10).join(parts), \"template_json\"\n    else:\n        skeleton, source = \"\", \"empty\"\n    if len(skeleton) > SKELETON_CAP:\n        skeleton = skeleton[:SKELETON_CAP].rstrip() + chr(10) + \"（模板过长，已截断——超出部分不出现在初稿中，请人工核对）\"\n        truncated = True\n    fv = _loads(fill_values)\n    known = {v[\"key\"] for v in variables}\n    missing = sorted(k for k in known if k not in fv) if known else []\n    extra = sorted(k for k in fv if known and k not in known) if known else []\n    vrows = [\"| 变量 | 说明 | 类型 |\", \"|---|---|---|\"]\n    for v in variables:\n        vrows.append(\"| {{%s}} | %s | %s |\" % (v.get(\"key\"), v.get(\"label\") or \"\", v.get(\"kind\") or \"text\"))\n    vrows = vrows if variables else [\"（模板未提供变量清单，按填充值 key 直接代入）\"]\n    return {\n        \"skeleton\": skeleton,\n        \"skeleton_source\": source,\n        \"skeleton_truncated\": \"true\" if truncated else \"false\",\n        \"fill_values_norm\": json.dumps(fv, ensure_ascii=False),\n        \"missing_keys\": json.dumps(missing, ensure_ascii=False),\n        \"extra_keys\": json.dumps(extra, ensure_ascii=False),\n        \"variables_md\": chr(10).join(vrows),\n    }",
+          "code_language": "python3",
+          "outputs": {
+            "extra_keys": {
+              "type": "string"
+            },
+            "fill_values_norm": {
+              "type": "string"
+            },
+            "missing_keys": {
+              "type": "string"
+            },
+            "skeleton": {
+              "type": "string"
+            },
+            "skeleton_source": {
+              "type": "string"
+            },
+            "skeleton_truncated": {
+              "type": "string"
+            },
+            "variables_md": {
+              "type": "string"
+            }
+          },
+          "selected": true,
+          "title": "模板骨架合并",
+          "type": "code",
+          "variables": [
+            {
+              "value_selector": [
+                "start",
+                "template_json"
+              ],
+              "variable": "template_json"
+            },
+            {
+              "value_selector": [
+                "textmerge",
+                "text"
+              ],
+              "variable": "template_text"
+            },
+            {
+              "value_selector": [
+                "start",
+                "fill_values"
+              ],
+              "variable": "fill_values"
+            }
+          ]
+        },
+        "dragging": false,
+        "height": 52,
+        "id": "tplmerge",
+        "position": {
+          "x": 1403.0516060927787,
+          "y": 56.29116818870715
+        },
+        "positionAbsolute": {
+          "x": 1403.0516060927787,
+          "y": 56.29116818870715
+        },
+        "selected": true,
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "type": "custom",
+        "width": 242,
+        "zIndex": 0
+      }
+    ],
+    "viewport": {
+      "x": 157.07105569297096,
+      "y": 150.15774711684193,
+      "zoom": 0.25
+    }
+  },
+  "hash": null,
+  "id": "5355b825-d5c5-4a79-af9e-7166fe70e6b4",
+  "marked_comment": "",
+  "marked_name": "",
+  "rag_pipeline_variables": [],
+  "tool_published": false,
+  "updated_at": 1796311738,
+  "updated_by": {
+    "email": "mrluve123@gmail.com",
+    "id": "55f0bcab-4de0-4063-b99f-85d2c7443df2",
+    "name": "admin"
+  },
+  "version": "draft",
+  "version_number": null
+}

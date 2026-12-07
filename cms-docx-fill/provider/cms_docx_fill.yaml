@@ -1,0 +1,19 @@
+identity:
+  author: mrluv
+  name: cms_docx_fill
+  label:
+    en_US: cms_docx_fill
+    zh_Hans: CMS 合同模板直填
+    ja_JP: cms_docx_fill
+    pt_BR: cms_docx_fill
+  description:
+    en_US: Fill the contract draft into the uploaded Word template keeping 100% of its formatting.
+    zh_Hans: 将合同初稿逐行直填进上传的 Word 模板,完整保留模板的字体、缩进、下划线、间距等全部格式。
+    pt_BR: Fill the contract draft into the uploaded Word template keeping 100% of its formatting.
+    ja_JP: 契約ドラフトをアップロードされた Word テンプレートに直接埋め込み、テンプレートの書式を完全に保持します。
+  icon: icon.svg
+tools:
+  - tools/export_draft_docx.yaml
+extra:
+  python:
+    source: provider/cms_docx_fill.py
